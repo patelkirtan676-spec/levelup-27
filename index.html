@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png"><title>LEVEL UP 2027</title>
+<style>
+:root{--bg:#0b0d12;--panel:#151923;--panel2:#1c2230;--line:#292f3d;--text:#f3f5fa;--muted:#929aaa;--blue:#70a7ff;--green:#61d6a2;--gold:#f2c879;--purple:#bd9bff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% -10%,#22213b 0,transparent 32%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;padding:env(safe-area-inset-top) 16px calc(82px + env(safe-area-inset-bottom));max-width:720px;margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 2px 16px}.brand{font-size:23px;font-weight:900;letter-spacing:2px}.sub{font-size:10px;color:var(--muted);letter-spacing:2px}.pill{border:1px solid #414052;border-radius:20px;padding:6px 10px;color:var(--gold);font-size:11px}
+h2{font-size:16px;margin:22px 0 12px}.muted{color:var(--muted)}.card{background:linear-gradient(145deg,#191f2b,#121720);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 10px 30px #0002}
+.level{font-size:30px;font-weight:850;color:var(--gold)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.bar{height:9px;border-radius:20px;background:#303746;overflow:hidden;margin:9px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,#7a8cff,#b68bff);width:0%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:var(--panel2);padding:12px;border-radius:14px}.stat b{display:block;font-size:19px;margin-top:5px}.stat small{font-size:10px;color:var(--muted)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;position:fixed;bottom:0;left:0;right:0;max-width:720px;margin:auto;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0d1018ed;border-top:1px solid var(--line);backdrop-filter:blur(14px)}
+button{font:inherit;border:0;cursor:pointer}.tab{background:transparent;color:var(--muted);padding:9px 3px;border-radius:11px;font-size:11px}.tab.active{background:#25243a;color:#d4c1ff}.tab span{display:block;font-size:18px;margin-bottom:3px}
+.task{display:flex;gap:11px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:20px;height:20px;accent-color:#9c86ff}.task strong{display:block;font-size:14px}.task small{color:var(--muted);font-size:11px}
+.xp{color:var(--gold);font-weight:750;font-size:12px}.badge{display:flex;gap:12px;align-items:center;padding:12px;background:#1b2130;border-radius:13px;margin:8px 0}.badge .ico{font-size:24px}.badge small{display:block;color:var(--muted);font-size:11px}.locked{opacity:.48}
+input[type=number],input[type=text],textarea{width:100%;background:#0d121b;border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--text);font:inherit}label{font-size:12px;color:var(--muted);display:block;margin:10px 0 5px}.primary{background:linear-gradient(90deg,#7769dc,#9d78dc);color:white;border-radius:11px;padding:11px 14px;font-weight:700;width:100%;margin-top:12px}.hidden{display:none}.smallbtn{background:#252c3b;color:var(--text);border-radius:9px;padding:8px 10px;font-size:12px}
+</style></head>
+<body>
+<header><div><div class="brand">LEVEL UP <span style="color:#a98cff">2027</span></div><div class="sub">YOUR REAL-LIFE RPG</div></div><div class="pill">PLAYER 01</div></header>
+<section id="home">
+ <div class="card"><div class="row"><span class="muted">PLAYER PROFILE</span><span>✦</span></div><div class="level" id="level">LEVEL 01</div><div class="muted" id="rank">THE BEGINNING</div><div class="row" style="margin-top:15px"><small id="xpText">0 / 100 XP</small><small class="muted">NEXT LEVEL</small></div><div class="bar"><span id="xpBar"></span></div></div>
+ <div class="stats"><div class="stat">🔥<b id="streak">0</b><small>DAY STREAK</small></div><div class="stat">✓<b id="doneCount">0/7</b><small>TODAY</small></div><div class="stat">⚡<b id="totalXp">0</b><small>TOTAL XP</small></div></div>
+ <h2>DAILY QUESTS <span class="muted" style="font-size:11px">· complete to earn XP</span></h2>
+ <div class="card" id="tasks"></div>
+ <div class="row"><h2>QUICK NOTE</h2><button class="smallbtn" onclick="saveNote()">SAVE NOTE</button></div><textarea id="note" rows="3" placeholder="What matters today?"></textarea>
+</section>
+<section id="german" class="hidden"><h2>🇩🇪 GERMAN HQ</h2><div class="card"><div class="row"><b>Language sessions</b><span class="xp" id="gCount">0 logged</span></div><label>Minutes studied today</label><input id="gMinutes" type="number" min="0" placeholder="e.g. 30"><label>What did you practise?</label><input id="gTopic" type="text" placeholder="Vocabulary, speaking, grammar..."><button class="primary" onclick="logGerman()">LOG STUDY SESSION · +20 XP</button></div><p class="muted">Build the four skills: vocabulary, grammar, listening and speaking. Consistency beats cramming.</p></section>
+<section id="fitness" class="hidden"><h2>💪 BODY TRANSFORMATION</h2><div class="card"><label>Current body weight (kg)</label><input id="weight" type="number" step=".1" placeholder="e.g. 55"><button class="primary" onclick="saveWeight()">SAVE WEIGHT</button><p class="muted" id="weightHistory">No weigh-ins logged yet.</p></div><div class="card"><label>Workout completed</label><input id="workoutName" type="text" placeholder="e.g. Upper body"><button class="primary" onclick="logWorkout()">LOG WORKOUT · +30 XP</button><p class="muted" id="workoutCount">0 workouts logged</p></div></section>
+<section id="progress" class="hidden"><h2>🏆 ACHIEVEMENTS</h2><div class="card" id="badges"></div><h2>WEEKLY REVIEW</h2><div class="card"><div class="row"><span>German sessions</span><b id="wGerman">0</b></div><div class="row" style="margin-top:12px"><span>Workouts</span><b id="wWorkout">0</b></div><div class="row" style="margin-top:12px"><span>Quest completions</span><b id="wTasks">0</b></div><label>Weekly reflection</label><textarea id="reflection" rows="3" placeholder="What improved? What needs work?"></textarea><button class="primary" onclick="saveReflection()">SAVE REVIEW</button><button class="smallbtn" style="width:100%;margin-top:9px" onclick="exportData()">EXPORT BACKUP</button></div></section>
+<nav class="tabs"><button class="tab active" onclick="show('home',this)"><span>⌂</span>HOME</button><button class="tab" onclick="show('german',this)"><span>文</span>GERMAN</button><button class="tab" onclick="show('fitness',this)"><span>⚔</span>FITNESS</button><button class="tab" onclick="show('progress',this)"><span>♛</span>PROGRESS</button></nav>
+<script>
+const defaults=[["German study","30 minutes of active learning",20],["German speaking","Speak aloud for 10 minutes",10],["Strength training","Workout or planned recovery",30],["Nutrition","Eat enough and include protein",10],["Deep work","30 minutes without distractions",20],["Distraction control","Protect your attention",10],["Daily review","Plan tomorrow",10]];
+let data=JSON.parse(localStorage.getItem("levelup2027")||'{"xp":0,"done":{},"german":[],"workouts":[],"weights":[],"streak":0,"lastDate":"","note":"","reflection":""}');
+const today=()=>new Date().toISOString().slice(0,10);
+function save(){localStorage.setItem("levelup2027",JSON.stringify(data));render()}
+function render(){
+ let d=data.done[today()]||[];document.getElementById("doneCount").textContent=d.length+"/7";document.getElementById("totalXp").textContent=data.xp;
+ let lv=Math.floor(data.xp/100)+1, into=data.xp%100;document.getElementById("level").textContent="LEVEL "+String(lv).padStart(2,"0");document.getElementById("rank").textContent=lv<3?"THE BEGINNING":lv<5?"DISCIPLINE SEEKER":lv<10?"RISING FORCE":"ELITE BUILDER";document.getElementById("xpText").textContent=into+" / 100 XP";document.getElementById("xpBar").style.width=into+"%";document.getElementById("streak").textContent=data.streak;
+ document.getElementById("tasks").innerHTML=defaults.map((t,i)=>`<label class="task"><input type="checkbox" ${d.includes(i)?"checked":""} onchange="toggleTask(${i},this.checked)"><span style="flex:1"><strong>${t[0]}</strong><small>${t[1]}</small></span><span class="xp">+${t[2]} XP</span></label>`).join("");
+ document.getElementById("gCount").textContent=data.german.length+" logged";document.getElementById("workoutCount").textContent=data.workouts.length+" workouts logged";document.getElementById("wGerman").textContent=data.german.length;document.getElementById("wWorkout").textContent=data.workouts.length;document.getElementById("wTasks").textContent=Object.values(data.done).reduce((a,b)=>a+b.length,0);
+ document.getElementById("weightHistory").textContent=data.weights.length?data.weights.slice(-5).map(x=>x.kg+" kg ("+x.date+")").join(" · "):"No weigh-ins logged yet.";
+ let n=data.german.length,w=data.workouts.length,all=Object.values(data.done).reduce((a,b)=>a+b.length,0);
+ let badges=[["📖","Language Apprentice","Log 7 German study sessions",n>=7],["🔥","Consistency Beast","Complete 7 daily quests",all>=7],["🏋️","Iron Beginner","Complete 10 workouts",w>=10],["🧠","Unbreakable Focus","Complete 20 deep-work quests",Object.values(data.done).reduce((a,b)=>a+b.filter(i=>i===4).length,0)>=20],["🌱","First Steps","Complete your first daily quest",all>=1],["⚡","Level 5","Reach player level 5",data.xp>=400]];
+ document.getElementById("badges").innerHTML=badges.map(b=>`<div class="badge ${b[3]?"":"locked"}"><div class="ico">${b[3]?"🏅":"🔒"}</div><div style="flex:1"><b>${b[1]}</b><small>${b[2]}</small></div><span class="xp">${b[3]?"UNLOCKED":"LOCKED"}</span></div>`).join("");
+ document.getElementById("note").value=data.note||"";document.getElementById("reflection").value=data.reflection||"";
+}
+function toggleTask(i,on){let d=data.done[today()]||[],had=d.includes(i);if(on&&!had){d.push(i);data.xp+=defaults[i][2]}if(!on&&had){d=d.filter(x=>x!==i);data.xp=Math.max(0,data.xp-defaults[i][2])}data.done[today()]=d;if(d.length===7&&!data.done[today()+"bonus"]){data.xp+=25;data.done[today()+"bonus"]=true}save()}
+function logGerman(){let m=+document.getElementById("gMinutes").value,topic=document.getElementById("gTopic").value.trim();if(!m||m<1){alert("Enter your study minutes first.");return}data.german.push({date:today(),minutes:m,topic});data.xp+=20;save();alert("German session logged. +20 XP")}
+function logWorkout(){let name=document.getElementById("workoutName").value.trim();if(!name){alert("Enter your workout first.");return}data.workouts.push({date:today(),name});data.xp+=30;save();document.getElementById("workoutName").value="";alert("Workout logged. +30 XP")}
+function saveWeight(){let kg=+document.getElementById("weight").value;if(!kg||kg<20||kg>300){alert("Enter a valid weight in kg.");return}data.weights.push({date:today(),kg});save()}
+function saveNote(){data.note=document.getElementById("note").value;save();alert("Note saved")}
+function saveReflection(){data.reflection=document.getElementById("reflection").value;save();alert("Weekly review saved")}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="levelup-2027-backup.json";a.click();URL.revokeObjectURL(a.href)}
+function show(id,btn){document.querySelectorAll("body>section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));btn.classList.add("active")}
+render();
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(err => console.warn("Offline setup unavailable", err)));
+}
+</script></body></html>
